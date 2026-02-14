@@ -1,3 +1,48 @@
 [gd_scene format=3 uid="uid://dgca6kshw54a6"]
 
+[ext_resource type="Texture2D" uid="uid://dkujvos7pt66b" path="res://icon.svg" id="1_fvfsc"]
+[ext_resource type="PackedScene" uid="uid://cci3gsqk5072w" path="res://PlayerScene/player.tscn" id="2_somfo"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_somfo"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_k5u6c"]
+sky_material = SubResource("ProceduralSkyMaterial_somfo")
+
+[sub_resource type="Environment" id="Environment_i1ghl"]
+background_mode = 2
+sky = SubResource("Sky_k5u6c")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p2lyh"]
+size = Vector3(15, 1, 15)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_somfo"]
+albedo_texture = ExtResource("1_fvfsc")
+uv1_scale = Vector3(3, 2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fvfsc"]
+
 [node name="Level" type="Node3D" unique_id=1925484117]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=982641032]
+environment = SubResource("Environment_i1ghl")
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=2123172006]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=392685060]
+shape = SubResource("BoxShape3D_p2lyh")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=1230585818]
+transform = Transform3D(15, 0, 0, 0, 1, 0, 0, 0, 15, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_somfo")
+mesh = SubResource("BoxMesh_fvfsc")
+
+[node name="Player" parent="." unique_id=1547248087 instance=ExtResource("2_somfo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4749315, 0)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=943665556]
+transform = Transform3D(1, 0, 0, 0, 0.57357645, 0.81915206, 0, -0.81915206, 0.57357645, -0.393, 7.8, 0.086)
+shadow_enabled = true
